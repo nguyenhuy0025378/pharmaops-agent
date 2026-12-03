@@ -51,7 +51,7 @@ It also records latency, tokens, an estimated cost per question, and how many an
 appear in any tool result (grounding check).
 
 The per-case reports include pass/fail, latency, and mismatch notes. A full side-by-side export of expected and
-actual values for every case remains open under FR8. [Application requirements](APPLICATION_REQUIREMENTS.md#functional-requirements)
+actual values for every case is not implemented yet.
 
 ## Results
 

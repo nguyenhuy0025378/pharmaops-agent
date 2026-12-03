@@ -1,6 +1,6 @@
 # Coding agent contract
 
-Read README.md, docs/ARCHITECTURE.md, docs/DOMAIN_SPEC.md and docs/APPLICATION_REQUIREMENTS.md before coding. Treat
+Read README.md, docs/ARCHITECTURE.md, docs/CODE_MAP.md and docs/DOMAIN_SPEC.md before coding. Treat
 the supplied data, ontology and golden cases as the acceptance contract, not suggestions.
 
 ## Ownership boundaries

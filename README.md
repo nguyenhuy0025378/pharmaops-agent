@@ -4,7 +4,14 @@ A read-only agent for inventory planners at a fictional 200-store pharmacy chain
 warehouse, and forecast data, ranks stockout risks, and checks proposed transfers. Claude interprets chat questions
 and picks a tool. The tools compute the decision and its evidence. A planner must approve any draft transfer.
 
-[Customer brief](docs/BRIEF.md) · [Architecture](docs/ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md) · [Limitations](docs/LIMITATIONS.md)
+### Reading guide
+
+| If you are… | Read, in order |
+|---|---|
+| Business reader | [Customer brief](docs/BRIEF.md) → [Limitations](docs/LIMITATIONS.md) |
+| Technical reader | [Architecture](docs/ARCHITECTURE.md) → [Evaluation](docs/EVALUATION.md) → [Limitations](docs/LIMITATIONS.md) |
+| Walking through the code | [Code map](docs/CODE_MAP.md): every flow step, procedure step and policy rule → file and function |
+| Looking at the data | [data/README.md](data/README.md): tables, columns and the planted defects |
 
 ## Run it
 
