@@ -1,0 +1,12 @@
+# never send secrets or local state into the build context
+.env
+.env.*
+!.env.example
+.venv/
+build/
+.git/
+.pytest_cache/
+**/__pycache__/
+*.pyc
+.DS_Store
+evaluation/results/*.json

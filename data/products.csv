@@ -1,0 +1,11 @@
+sku_id,name,selling_price_usd,unit_cost_usd
+SKU-001,Paracetamol 500 mg,2.0,1.0
+SKU-002,Vitamin C 500 mg,3.0,1.5
+SKU-003,Oral rehydration salts,1.5,0.7
+SKU-004,Saline spray,4,2
+SKU-005,Bandages,2,1
+SKU-006,Thermometer,10,6
+SKU-007,Hand sanitizer,3,1
+SKU-008,Cotton pads,2,1
+SKU-009,Antiseptic wash,5,3
+SKU-010,Glucose tablets,3,1.5

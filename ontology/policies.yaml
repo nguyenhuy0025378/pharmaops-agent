@@ -1,0 +1,38 @@
+version: '1.0'
+as_of: '2026-12-01T09:00:00+07:00'
+planning:
+  default_horizon_days: 7
+  maximum_horizon_days: 14
+  destination_buffer_days: 1
+  source_protection_days: 7
+  arrivals_before_daily_demand: true
+inventory:
+  authoritative_source: WMS
+  max_snapshot_age_hours: 24
+  discrepancy_threshold_pct: 10
+  discrepancy_denominator: ERP_quantity
+  on_material_conflict: block_action
+  exclude_expired: true
+  exclude_non_sellable: true
+  exclude_reserved: true
+forecast:
+  on_missing: abstain
+  allow_zero: true
+purchase_orders:
+  eligible_statuses: [confirmed]
+transfer:
+  minimum_remaining_shelf_life_days: 30
+  preserve_source_safety_stock: true
+  require_human_approval: true
+  execute: false
+rules:
+  INV-001: Exclude expired and non-sellable batches.
+  INV-002: Subtract reserved stock once.
+  INV-003: Preserve source safety stock throughout protection horizon.
+  INV-004: Arrival must precede unmet demand.
+  INV-005: Enforce remaining shelf life at arrival.
+  INV-006: Missing forecasts are not zero.
+  INV-007: Only confirmed orders count as supply.
+  INV-008: Material source conflict blocks recommendation approval.
+  INV-009: Require valid route and eligible batches.
+  INV-010: Read-only; human approval required.

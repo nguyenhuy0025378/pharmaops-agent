@@ -1,0 +1,2 @@
+order_id,store_id,sku_id,quantity,arrival_date,status
+PO-A-001,A,SKU-001,200,2026-12-07,confirmed

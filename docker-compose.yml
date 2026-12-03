@@ -1,0 +1,40 @@
+# docker compose up --build                          -> app on http://localhost:8501
+# docker compose run --rm eval                       -> direct tool evaluation (no key needed)
+# docker compose run --rm eval --mode llm --paraphrases --repeats 3
+# docker compose run --rm tests                      -> pytest inside the container
+#
+# LLM provider, keys and model come from .env (copy .env.example first). Without it the app still
+# starts with chat disabled and the direct tool panel available.
+
+x-app: &app
+  image: pharmaops-agent:local
+  build:
+    context: .
+    target: runtime
+  env_file:
+    - path: .env
+      required: false
+  extra_hosts:
+    - "host.docker.internal:host-gateway"   # reach a LiteLLM gateway running on your own machine
+
+services:
+  app:
+    <<: *app
+    ports:
+      - "${PHARMAOPS_PORT:-8501}:8501"
+    restart: unless-stopped
+
+  eval:
+    <<: *app
+    profiles: ["tools"]
+    entrypoint: ["python", "evaluation/run.py"]
+    command: ["--mode", "direct"]
+    volumes:
+      - ./evaluation/results:/app/evaluation/results   # reports land in your checkout
+
+  tests:
+    image: pharmaops-agent:test
+    profiles: ["tools"]
+    build:
+      context: .
+      target: test

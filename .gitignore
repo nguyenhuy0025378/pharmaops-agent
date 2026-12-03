@@ -1,0 +1,46 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+.aws/
+.netrc
+.pypirc
+.streamlit/secrets.toml
+credentials.json
+secrets.json
+service-account.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python environments, caches, and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local logs, databases, and evaluation output
+logs/
+*.log
+audit.jsonl
+trace.jsonl
+*.duckdb
+*.duckdb.wal
+evaluation/results/*.json
+evaluation/results/latest_llm.md
+
+# OS-generated files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini

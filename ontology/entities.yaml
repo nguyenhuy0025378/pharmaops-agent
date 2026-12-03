@@ -1,0 +1,23 @@
+version: '1.0'
+entities:
+  Product: {table: products, key: [sku_id]}
+  Store: {table: stores, key: [store_id]}
+  ERPInventory: {table: inventory_erp, key: [record_id]}
+  WMSInventory: {table: inventory_wms, key: [record_id]}
+  SKUIdentity: {table: sku_mapping, key: [source, raw_sku]}
+  Batch: {table: batches, key: [batch_id]}
+  DemandForecast: {table: forecasts, key: [record_id]}
+  PurchaseOrder: {table: purchase_orders, key: [order_id]}
+  SafetyStock: {table: safety_stock, key: [policy_record_id]}
+  TransferRoute: {table: transfer_routes, key: [route_id]}
+relationships:
+  - {from: Batch, to: Product, via: sku_id, cardinality: many-to-one}
+  - {from: Batch, to: Store, via: store_id, cardinality: many-to-one}
+  - {from: DemandForecast, to: Product, via: sku_id, cardinality: many-to-one}
+  - {from: DemandForecast, to: Store, via: store_id, cardinality: many-to-one}
+  - {from: PurchaseOrder, to: Product, via: sku_id, cardinality: many-to-one}
+  - {from: PurchaseOrder, to: Store, via: store_id, cardinality: many-to-one}
+  - {from: WMSInventory, to: SKUIdentity, via: 'WMS + raw_sku', cardinality: many-to-one}
+  - {from: ERPInventory, to: SKUIdentity, via: 'ERP + raw_sku', cardinality: many-to-one}
+  - {from: TransferRoute, to: Store, via: source_store_id, cardinality: many-to-one}
+  - {from: TransferRoute, to: Store, via: destination_store_id, cardinality: many-to-one}

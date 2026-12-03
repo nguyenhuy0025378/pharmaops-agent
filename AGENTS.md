@@ -10,8 +10,8 @@ the supplied data, ontology and golden cases as the acceptance contract, not sug
   extra evaluation cases and tests are allowed; keep them separate.
 - Editable: `src/pharmaops/**`, `app.py`, `pyproject.toml`, `.env.example`, `tests/**`, `evaluation/run.py`,
   `evaluation/extra_cases.json`, `evaluation/paraphrases.json`, `README.md`, `docs/*` except DOMAIN_SPEC.md.
-- Never use real employer data, commit secrets, make external operational writes, add arbitrary SQL execution tools,
-  let the LLM override validation, or claim measured results without running them.
+- Use synthetic data for the demo. Never commit secrets, make external operational writes, add arbitrary SQL execution
+  tools, let the LLM override validation, or claim measured results without running them.
 - Keep scope small: no RAG, graph database, multi-agent workflow, forecast training, cloud infrastructure or automated
   purchase orders. Ask before adding dependencies or changing scope.
 - Report test counts, failures and limitations after each change. Without an API key, run the deterministic tests and

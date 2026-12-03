@@ -1,0 +1,11 @@
+version: '1.0'
+procedures:
+  assess_stockout_risks:
+    steps: [resolve_entities, reconcile_inventory, validate_forecast, project_daily_inventory, rank_by_unmet_demand_value]
+    rules: [INV-001, INV-002, INV-006, INV-007, INV-008]
+  investigate_and_recommend:
+    steps: [assess_destination, identify_supply_gap, calculate_buffer, enumerate_sources, validate_candidates, rank_feasible_candidates]
+    rules: [INV-001, INV-002, INV-003, INV-004, INV-005, INV-006, INV-007, INV-008, INV-009, INV-010]
+  validate_transfer:
+    steps: [resolve_entities, reconcile_both_locations, validate_forecasts, validate_route, calculate_eligible_stock, simulate_source_and_destination, enforce_policies]
+    rules: [INV-001, INV-002, INV-003, INV-004, INV-005, INV-006, INV-007, INV-008, INV-009, INV-010]

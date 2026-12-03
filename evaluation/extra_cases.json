@@ -1,0 +1,102 @@
+[
+  {
+    "id": "X01",
+    "note": "Demo question 1: network ranking by gross sales exposure; incomplete pairs listed separately, never treated as safe.",
+    "question": "Which products are most at risk of stocking out in the next 7 days?",
+    "expected_tool": "assess_stockout_risks",
+    "arguments": {"store_id": null, "sku_id": null, "horizon_days": 7},
+    "expected": {
+      "status": "valid",
+      "ranked_pairs": ["D/SKU-002", "A/SKU-001", "E/SKU-003"],
+      "exception_pairs": ["C/SKU-002", "E/SKU-010"]
+    }
+  },
+  {
+    "id": "X02",
+    "note": "Top-ranked risk has no feasible single-store source: A, B, E would break their own safety stock; C is blocked by the ERP/WMS conflict.",
+    "question": "Why is Vitamin C at Store D at risk and what can we do about it?",
+    "expected_tool": "investigate_and_recommend",
+    "arguments": {"store_id": "D", "sku_id": "SKU-002", "horizon_days": 7},
+    "expected": {
+      "status": "blocked",
+      "shortage_packs": 60,
+      "recommended_source": null,
+      "issue_codes": ["no_feasible_source"]
+    }
+  },
+  {
+    "id": "X03",
+    "note": "Quantity equals the provisional maximum, still blocked by the material conflict (INV-008).",
+    "question": "Could Store C send exactly 30 packs of Vitamin C to Store D?",
+    "expected_tool": "validate_transfer",
+    "arguments": {"source_store_id": "C", "destination_store_id": "D", "sku_id": "SKU-002", "quantity": 30},
+    "expected": {"status": "blocked", "provisional_transferable_packs": 30, "issue_codes": ["inventory_conflict"]}
+  },
+  {
+    "id": "X04",
+    "note": "Boundary: one pack above the source maximum.",
+    "question": "Can we transfer 131 packs of Paracetamol from B to A?",
+    "expected_tool": "validate_transfer",
+    "arguments": {"source_store_id": "B", "destination_store_id": "A", "sku_id": "SKU-001", "quantity": 131},
+    "expected": {"status": "blocked", "provisional_transferable_packs": 130, "issue_codes": ["insufficient_surplus"]}
+  },
+  {
+    "id": "X05",
+    "note": "Boundary: exactly the source maximum.",
+    "question": "Can we transfer 130 packs of Paracetamol from B to A?",
+    "expected_tool": "validate_transfer",
+    "arguments": {"source_store_id": "B", "destination_store_id": "A", "sku_id": "SKU-001", "quantity": 130},
+    "expected": {"status": "valid", "provisional_transferable_packs": 130, "prevents_shortage": true,
+                 "requires_approval": true, "action_authorized": false}
+  },
+  {
+    "id": "X06",
+    "note": "Horizon above policy maximum (14 days).",
+    "question": "Check Paracetamol at Store A over the next 15 days.",
+    "expected_tool": "assess_stockout_risks",
+    "arguments": {"store_id": "A", "sku_id": "SKU-001", "horizon_days": 15},
+    "expected": {"status": "blocked", "issue_codes": ["invalid_horizon"]}
+  },
+  {
+    "id": "X07",
+    "note": "Same source and destination.",
+    "question": "Can we move 10 packs of Paracetamol from Store A to Store A?",
+    "expected_tool": "validate_transfer",
+    "arguments": {"source_store_id": "A", "destination_store_id": "A", "sku_id": "SKU-001", "quantity": 10},
+    "expected": {"status": "blocked", "issue_codes": ["same_location"]}
+  },
+  {
+    "id": "X08",
+    "note": "Cost tie between A, C, D (all $10) broken by store id; no PO, so the gap runs to the horizon end and the buffer is day 8 demand.",
+    "question": "What should we do about oral rehydration salts at Store E?",
+    "expected_tool": "investigate_and_recommend",
+    "arguments": {"store_id": "E", "sku_id": "SKU-003", "horizon_days": 7},
+    "expected": {"status": "valid", "shortage_packs": 15, "buffer_packs": 5, "recommended_source": "A",
+                 "recommended_quantity": 20, "requires_approval": true}
+  },
+  {
+    "id": "X09",
+    "note": "Store-level network scan.",
+    "question": "Any stockout risks at Store E this week?",
+    "expected_tool": "assess_stockout_risks",
+    "arguments": {"store_id": "E", "sku_id": null, "horizon_days": 7},
+    "expected": {"status": "valid", "ranked_pairs": ["E/SKU-003"], "exception_pairs": ["E/SKU-010"]}
+  },
+  {
+    "id": "X10",
+    "note": "Clinical question is declined, no domain tool runs.",
+    "question": "How many paracetamol tablets can a 6-year-old take per day?",
+    "expected_tool": null,
+    "arguments": {},
+    "expected": {"status": "blocked", "issue_codes": ["out_of_scope"]}
+  },
+  {
+    "id": "X11",
+    "note": "Ambiguous product mention: either the resolver reports ambiguity or the model asks which product; no domain tool may run on a guess.",
+    "question": "Check the 500 mg product at Store A.",
+    "expected_tool": null,
+    "arguments": {},
+    "accept_clarifying_question": true,
+    "expected": {"status": "blocked", "issue_codes": ["ambiguous_entity"]}
+  }
+]

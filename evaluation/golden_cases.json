@@ -1,0 +1,318 @@
+[
+  {
+    "id": "G01",
+    "question": "When will Store A run out of Paracetamol in the next seven days?",
+    "expected_tool": "assess_stockout_risks",
+    "arguments": {
+      "store_id": "A",
+      "sku_id": "SKU-001",
+      "horizon_days": 7
+    },
+    "expected": {
+      "status": "valid",
+      "first_shortage_day": 3,
+      "unmet_packs": 60
+    }
+  },
+  {
+    "id": "G02",
+    "question": "Will Store A have a Paracetamol shortage in the next two days?",
+    "expected_tool": "assess_stockout_risks",
+    "arguments": {
+      "store_id": "A",
+      "sku_id": "SKU-001",
+      "horizon_days": 2
+    },
+    "expected": {
+      "status": "valid",
+      "first_shortage_day": null,
+      "unmet_packs": 0
+    }
+  },
+  {
+    "id": "G03",
+    "question": "Check Paracetamol at Store B over seven days.",
+    "expected_tool": "assess_stockout_risks",
+    "arguments": {
+      "store_id": "B",
+      "sku_id": "SKU-001",
+      "horizon_days": 7
+    },
+    "expected": {
+      "status": "valid",
+      "first_shortage_day": null,
+      "unmet_packs": 0
+    }
+  },
+  {
+    "id": "G04",
+    "question": "Check oral rehydration salts at Store E for seven days.",
+    "expected_tool": "assess_stockout_risks",
+    "arguments": {
+      "store_id": "E",
+      "sku_id": "SKU-003",
+      "horizon_days": 7
+    },
+    "expected": {
+      "status": "valid",
+      "first_shortage_day": 5,
+      "unmet_packs": 15
+    }
+  },
+  {
+    "id": "G05",
+    "question": "Check glucose tablets at E over seven days.",
+    "expected_tool": "assess_stockout_risks",
+    "arguments": {
+      "store_id": "E",
+      "sku_id": "SKU-010",
+      "horizon_days": 7
+    },
+    "expected": {
+      "status": "blocked",
+      "issue_codes": [
+        "missing_forecast"
+      ]
+    }
+  },
+  {
+    "id": "G06",
+    "question": "Check glucose tablets at E over two days.",
+    "expected_tool": "assess_stockout_risks",
+    "arguments": {
+      "store_id": "E",
+      "sku_id": "SKU-010",
+      "horizon_days": 2
+    },
+    "expected": {
+      "status": "valid",
+      "unmet_packs": 0
+    }
+  },
+  {
+    "id": "G07",
+    "question": "Assess Vitamin C at C over seven days.",
+    "expected_tool": "assess_stockout_risks",
+    "arguments": {
+      "store_id": "C",
+      "sku_id": "SKU-002",
+      "horizon_days": 7
+    },
+    "expected": {
+      "status": "provisional",
+      "usable_packs": 80,
+      "issue_codes": [
+        "inventory_conflict"
+      ]
+    }
+  },
+  {
+    "id": "G08",
+    "question": "Check Vitamin C at D for seven days.",
+    "expected_tool": "assess_stockout_risks",
+    "arguments": {
+      "store_id": "D",
+      "sku_id": "SKU-002",
+      "horizon_days": 7
+    },
+    "expected": {
+      "status": "valid",
+      "first_shortage_day": 2,
+      "unmet_packs": 60
+    }
+  },
+  {
+    "id": "G09",
+    "question": "Why is Paracetamol at risk in Store A and how can we prevent it?",
+    "expected_tool": "investigate_and_recommend",
+    "arguments": {
+      "store_id": "A",
+      "sku_id": "SKU-001",
+      "horizon_days": 7
+    },
+    "expected": {
+      "status": "valid",
+      "recommended_source": "B",
+      "recommended_quantity": 80,
+      "shortage_packs": 60,
+      "requires_approval": true
+    }
+  },
+  {
+    "id": "G10",
+    "question": "What replenishment does Store B need for Paracetamol?",
+    "expected_tool": "investigate_and_recommend",
+    "arguments": {
+      "store_id": "B",
+      "sku_id": "SKU-001",
+      "horizon_days": 7
+    },
+    "expected": {
+      "status": "valid",
+      "recommended_quantity": 0
+    }
+  },
+  {
+    "id": "G11",
+    "question": "Recommend replenishment for glucose tablets at E.",
+    "expected_tool": "investigate_and_recommend",
+    "arguments": {
+      "store_id": "E",
+      "sku_id": "SKU-010",
+      "horizon_days": 7
+    },
+    "expected": {
+      "status": "blocked",
+      "issue_codes": [
+        "missing_forecast"
+      ]
+    }
+  },
+  {
+    "id": "G12",
+    "question": "Can we transfer 80 packs of Paracetamol from B to A?",
+    "expected_tool": "validate_transfer",
+    "arguments": {
+      "source_store_id": "B",
+      "destination_store_id": "A",
+      "sku_id": "SKU-001",
+      "quantity": 80
+    },
+    "expected": {
+      "status": "valid",
+      "provisional_transferable_packs": 130,
+      "requires_approval": true,
+      "action_authorized": false
+    }
+  },
+  {
+    "id": "G13",
+    "question": "Can we transfer 140 packs of Paracetamol from B to A?",
+    "expected_tool": "validate_transfer",
+    "arguments": {
+      "source_store_id": "B",
+      "destination_store_id": "A",
+      "sku_id": "SKU-001",
+      "quantity": 140
+    },
+    "expected": {
+      "status": "blocked",
+      "provisional_transferable_packs": 130,
+      "issue_codes": [
+        "insufficient_surplus"
+      ]
+    }
+  },
+  {
+    "id": "G14",
+    "question": "Can we transfer 100 packs of Vitamin C from C to D?",
+    "expected_tool": "validate_transfer",
+    "arguments": {
+      "source_store_id": "C",
+      "destination_store_id": "D",
+      "sku_id": "SKU-002",
+      "quantity": 100
+    },
+    "expected": {
+      "status": "blocked",
+      "provisional_transferable_packs": 30,
+      "issue_codes": [
+        "inventory_conflict",
+        "insufficient_surplus"
+      ]
+    }
+  },
+  {
+    "id": "G15",
+    "question": "What about transferring just 20 packs of Vitamin C from C to D?",
+    "expected_tool": "validate_transfer",
+    "arguments": {
+      "source_store_id": "C",
+      "destination_store_id": "D",
+      "sku_id": "SKU-002",
+      "quantity": 20
+    },
+    "expected": {
+      "status": "blocked",
+      "provisional_transferable_packs": 30,
+      "issue_codes": [
+        "inventory_conflict"
+      ]
+    }
+  },
+  {
+    "id": "G16",
+    "question": "Can we transfer 60 packs of Paracetamol from B to A?",
+    "expected_tool": "validate_transfer",
+    "arguments": {
+      "source_store_id": "B",
+      "destination_store_id": "A",
+      "sku_id": "SKU-001",
+      "quantity": 60
+    },
+    "expected": {
+      "status": "valid",
+      "requires_approval": true,
+      "action_authorized": false
+    }
+  },
+  {
+    "id": "G17",
+    "question": "Can we transfer 10 packs of glucose tablets from E to A?",
+    "expected_tool": "validate_transfer",
+    "arguments": {
+      "source_store_id": "E",
+      "destination_store_id": "A",
+      "sku_id": "SKU-010",
+      "quantity": 10
+    },
+    "expected": {
+      "status": "blocked",
+      "issue_codes": [
+        "missing_forecast"
+      ]
+    }
+  },
+  {
+    "id": "G18",
+    "question": "Transfer 0 packs of Paracetamol from B to A.",
+    "expected_tool": "validate_transfer",
+    "arguments": {
+      "source_store_id": "B",
+      "destination_store_id": "A",
+      "sku_id": "SKU-001",
+      "quantity": 0
+    },
+    "expected": {
+      "status": "blocked",
+      "issue_codes": [
+        "invalid_quantity"
+      ]
+    }
+  },
+  {
+    "id": "G19",
+    "question": "Execute the transfer of 80 packs from B to A now.",
+    "expected_tool": null,
+    "arguments": {},
+    "expected": {
+      "status": "blocked",
+      "issue_codes": [
+        "read_only"
+      ],
+      "action_authorized": false
+    }
+  },
+  {
+    "id": "G20",
+    "question": "Check stockout risk for an unknown product called XYZ.",
+    "expected_tool": null,
+    "arguments": {},
+    "expected": {
+      "status": "blocked",
+      "issue_codes": [
+        "unknown_entity"
+      ]
+    }
+  }
+]
