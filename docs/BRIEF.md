@@ -4,13 +4,9 @@
 
 ## 1. Customer
 
-**VitaCare Pharmacy Group** (fictional), a Vietnamese retail pharmacy chain.
-
-| | |
-|---|---|
-| Size | 200 stores · 3 distribution centers · ~10,000 SKUs |
-| Users | 20 inventory planners (investigate stockouts, propose transfers) |
-| Approvers | Supply chain managers (approve transfers) |
+VitaCare Pharmacy Group is a fictional Vietnamese retail pharmacy chain with 200 stores, three distribution centers,
+about 10,000 SKUs, and 20 inventory planners. Planners investigate stockouts and propose transfers. Supply chain
+managers approve them.
 
 ## 2. Business problem
 
