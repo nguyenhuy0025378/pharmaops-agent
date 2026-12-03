@@ -27,8 +27,8 @@ managers approve them.
 
 ## 4. Why VitaCare hasn't signed
 
-1. **Unproven value:** the director wants evidence the agent adds value beyond existing dashboards.
-2. **Data trust:** the technical lead wants to see how it handles conflicting counts before trusting its
+1. **Unproven value:** the Supply Chain Director wants evidence the agent adds value beyond existing dashboards.
+2. **Data trust:** the Head of Data & Analytics wants to see how it handles conflicting counts before trusting its
    recommendations.
 
 ## 5. The two people in the room
@@ -39,24 +39,13 @@ managers approve them.
 | Cares about | Availability, planner time, implementation cost, timeline, risk of a bad transfer | Data quality, reproducibility, integration, security |
 | Main objection | "Will this save enough investigation time to justify paying for another tool?" | "How can I verify the recommendation when our ERP and warehouse disagree?" |
 
-## 6. What the demo shows
-
-| Question | Answer |
-|---|---|
-| Which products are most at risk in the next 7 days? | Ranked by sales at risk (Store D / Vitamin C first, $180); incomplete data listed separately, never treated as safe |
-| Why is Paracetamol at Store A at risk, and what prevents it? | 60 packs short on days 3–5 → transfer **80 packs from Store B** (B can spare 130); needs approval |
-| Can we move 100 packs of Vitamin C from Store C to Store D? | **Blocked:** ERP and WMS disagree by 20% at Store C. A provisional maximum of 30 packs is shown, but no transfer is allowed until the counts are reconciled |
-
-The LLM only routes the question. Code computes every number and shows, per step, the formula, source records,
-query and rule behind it.
-
-## 7. Proposed pilot
+## 6. Proposed pilot
 
 - **Scope:** 4 weeks, read-only, 10 stores, selected products.
 - **Method:** replay past exceptions with planners, then run in shadow mode.
 - **Measures:** investigation time, agreement with planner decisions, rule violations.
 
-## 8. Assumptions and limitations
+## 7. Assumptions and limitations
 
 **Assumptions**
 - Synthetic data, one fixed snapshot, point forecasts.
