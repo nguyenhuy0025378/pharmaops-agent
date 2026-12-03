@@ -1,31 +1,75 @@
-# PharmaOps — customer brief
+# PharmaOps — Customer Brief
 
-**Customer.** VitaCare Pharmacy Group is a fictional Vietnamese retail pharmacy chain with 200 stores, three
-distribution centers, about 10,000 SKUs, and 20 inventory planners. Planners investigate stockouts and propose
-transfers. Supply chain managers approve them.
+> A read-only agent that turns a stockout alert into a checked, traceable transfer decision.
 
-**Business problem.** Forecasting and BI flag potential stockouts. Planners then reconcile ERP and warehouse
-counts, remove expired or reserved stock, and check whether another store can spare inventory. At two hours per
-planner per day and 250 working days, this would take about 10,000 planner-hours a year. The pilot would verify
-that assumption. A wrong decision can cause lost sales or shift the shortage to another store.
+## 1. Customer
 
-**Why this problem.** A transfer decision depends on several systems that can disagree. The demo makes each
-decision traceable to source records, calculations, and policy so planners can check the result.
+**VitaCare Pharmacy Group** (fictional), a Vietnamese retail pharmacy chain.
 
-**Why VitaCare hasn’t signed.** The director wants evidence that the agent adds value beyond existing dashboards.
-The technical lead wants to see how it handles conflicting counts before trusting its recommendations.
+| | |
+|---|---|
+| Size | 200 stores · 3 distribution centers · ~10,000 SKUs |
+| Users | 20 inventory planners (investigate stockouts, propose transfers) |
+| Approvers | Supply chain managers (approve transfers) |
 
-**Supply Chain Director.** Owns the budget and cares about availability, planner time, implementation cost,
-timeline, and the risk of a bad transfer. Main objection: “Will this save enough investigation time to justify
-paying for another tool?”
+## 2. Business problem
 
-**Head of Data & Analytics.** Cares about data quality, reproducibility, integration, and security. Main objection:
-“How can I verify the recommendation when our ERP and warehouse disagree?”
+- **Today:** forecasting and BI flag a likely stockout. A planner then, by hand:
+  1. reconciles ERP and warehouse (WMS) counts,
+  2. removes expired and reserved stock,
+  3. checks whether another store can spare inventory without running short itself.
+- **Cost:** 2 h per planner per day × 20 planners × 250 days ≈ **10,000 planner-hours a year** (an assumption the
+  pilot would verify).
+- **Risk:** a wrong call causes lost sales, or moves the shortage to the store that gave the stock.
 
-**Proposed pilot.** Run a four-week, read-only pilot across 10 stores and selected products. Replay past
-exceptions with planners, then measure investigation time, agreement with planner decisions, and rule violations
-in shadow mode.
+## 3. Why this problem
 
-**Assumptions and limits.** The demo uses synthetic data, a fixed snapshot, and point forecasts. It recommends
-single-source transfers of ambient stock for human approval. Production access controls, load testing, and ROI
-remain unverified. The direct tool evaluation passed 29 of 29 cases. The full live LLM suite has no recorded result.
+- A transfer decision depends on several systems that can disagree.
+- The numbers matter and can be checked, so every decision can be traced to source records, calculations and
+  policy rules.
+- The scope is small and read-only, so a pilot can prove or disprove it quickly.
+
+## 4. Why VitaCare hasn't signed
+
+1. **Unproven value:** the director wants evidence the agent adds value beyond existing dashboards.
+2. **Data trust:** the technical lead wants to see how it handles conflicting counts before trusting its
+   recommendations.
+
+## 5. The two people in the room
+
+| | Supply Chain Director | Head of Data & Analytics |
+|---|---|---|
+| Role | Business owner, holds the budget | Technical expert |
+| Cares about | Availability, planner time, implementation cost, timeline, risk of a bad transfer | Data quality, reproducibility, integration, security |
+| Main objection | "Will this save enough investigation time to justify paying for another tool?" | "How can I verify the recommendation when our ERP and warehouse disagree?" |
+
+## 6. What the demo shows
+
+| Question | Answer |
+|---|---|
+| Which products are most at risk in the next 7 days? | Ranked by sales at risk (Store D / Vitamin C first, $180); incomplete data listed separately, never treated as safe |
+| Why is Paracetamol at Store A at risk, and what prevents it? | 60 packs short on days 3–5 → transfer **80 packs from Store B** (B can spare 130); needs approval |
+| Can we move 100 packs of Vitamin C from Store C to Store D? | **Blocked:** ERP and WMS disagree by 20% at Store C. A provisional maximum of 30 packs is shown, but no transfer is allowed until the counts are reconciled |
+
+The LLM only routes the question. Code computes every number and shows, per step, the formula, source records,
+query and rule behind it.
+
+## 7. Proposed pilot
+
+- **Scope:** 4 weeks, read-only, 10 stores, selected products.
+- **Method:** replay past exceptions with planners, then run in shadow mode.
+- **Measures:** investigation time, agreement with planner decisions, rule violations.
+
+## 8. Assumptions and limitations
+
+**Assumptions**
+- Synthetic data, one fixed snapshot, point forecasts.
+- Planner time (10,000 hours) is an estimate, not customer data.
+
+**Limitations**
+- Recommends single-source, store-to-store transfers of ambient stock only, for human approval; nothing is
+  executed.
+- No production access controls or load testing; ROI not measured.
+- Direct tool evaluation: 29 of 29 cases pass. The full live LLM evaluation has no recorded result yet.
+
+Details: [LIMITATIONS.md](LIMITATIONS.md) · [EVALUATION.md](EVALUATION.md)
