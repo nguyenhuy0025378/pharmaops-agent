@@ -225,3 +225,20 @@ def test_scoring_router_cases(ctx):
     clarify = Case(id="X11", question="q", expected_tool=None, arguments={}, source="extra",
                    accept_clarifying_question=True, expected={"status": "blocked", "issue_codes": ["ambiguous_entity"]})
     assert score_llm_turn(clarify, fake_turn([], text="Which product do you mean?"), ctx.policy, 0.0).passed
+
+
+def test_grounding_allows_numbers_from_question_catalog_and_grouped_values(ctx):
+    rejected = execute_tool("validate_transfer", {"product": "Paracetamol", "source_store": "B", "destination_store": "A",
+                                                  "quantity": 0}, ctx.service, ctx.resolver).result
+    catalog = [p.name for p in ctx.service.products.values()]
+    prose = "Paracetamol 500 mg: the 80 packs you asked about must be between 1 and 1,000,000."
+    assert ungrounded_numbers(prose, [rejected], texts=["Execute the transfer of 80 packs now.", *catalog]) == []
+    assert ungrounded_numbers("Send 85 packs.", [rejected], texts=["Execute the transfer of 80 packs now."]) == [85]
+
+
+def test_clarifying_question_need_not_be_last_sentence(ctx):
+    case = Case(id="X11", question="q", expected_tool=None, arguments={}, source="extra",
+                accept_clarifying_question=True, expected={"status": "blocked", "issue_codes": ["ambiguous_entity"]})
+    reply = "Two products are 500 mg. Which one should I check? I can also check both."
+    assert score_llm_turn(case, fake_turn([], text=reply), ctx.policy, 0.0).passed
+    assert not score_llm_turn(case, fake_turn([], text="Paracetamol is fine."), ctx.policy, 0.0).passed

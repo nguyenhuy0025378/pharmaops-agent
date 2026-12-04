@@ -55,6 +55,6 @@ managers approve them.
 - Recommends single-source, store-to-store transfers of ambient stock only, for human approval; nothing is
   executed.
 - No production access controls or load testing; ROI not measured.
-- Direct tool evaluation: 29 of 29 cases pass. The full live LLM evaluation has no recorded result yet.
+- Evaluation on synthetic questions only: 29 of 29 direct tool cases; 180 of 183 live LLM runs (98%).
 
 Details: [LIMITATIONS.md](LIMITATIONS.md) · [EVALUATION.md](EVALUATION.md)

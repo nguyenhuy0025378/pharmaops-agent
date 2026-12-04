@@ -37,7 +37,8 @@ trace.jsonl
 *.duckdb
 *.duckdb.wal
 evaluation/results/*.json
-evaluation/results/latest_llm.md
+!evaluation/results/latest_direct.json
+!evaluation/results/latest_llm.json
 
 # OS-generated files
 .DS_Store

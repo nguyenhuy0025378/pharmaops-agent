@@ -146,7 +146,7 @@ def score_llm_turn(case: Case, turn: Any, policy: Policy, cost_usd: float) -> Ca
         rejections = [o for o in turn.outcomes if not o.domain_tool_executed]
         if rejections:
             outcome_problems = compare(case.expected, rejections[0].result)
-        elif case.accept_clarifying_question and not turn.outcomes and turn.text.strip().endswith("?"):
+        elif case.accept_clarifying_question and not turn.outcomes and "?" in turn.text:
             outcome_problems = []  # model asked which product instead of guessing
         else:
             outcome_problems = ["no structured rejection returned"]

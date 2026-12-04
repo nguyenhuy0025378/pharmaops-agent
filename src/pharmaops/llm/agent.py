@@ -206,8 +206,10 @@ class Agent:
 
         latency = time.monotonic() - started
         as_of = self.policy.as_of
+        catalog = [p.name for p in self.service.products.values()] + [st.name for st in self.service.stores.values()]
         ungrounded = ungrounded_numbers(text, [o.result for o in outcomes],
-                                        extra=[as_of.year, as_of.month, as_of.day]) if text else []
+                                        extra=[as_of.year, as_of.month, as_of.day],
+                                        texts=[user_text, *catalog]) if text else []
         record = self.audit.write(
             session_id=session_id, turn_id=turn_id, channel=channel, question=user_text, outcomes=outcomes, policy_version=self.policy.version,
             data_version=self.service.data_version, provider=self.cfg.provider, model=self.cfg.model,

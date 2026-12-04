@@ -56,8 +56,9 @@ def main() -> int:
         meta = {**meta_base, "mode": "direct (golden arguments straight into the tools, no LLM)",
                 "router_cases_not_applicable": ", ".join(skipped) + " (no tool by design; scored only in LLM mode, router mechanics unit-tested)"}
         (out_dir / "latest_direct.md").write_text(to_markdown("Direct tool evaluation", meta, summary, results))
-        (out_dir / f"direct_{stamp}.json").write_text(json.dumps({"meta": meta, "summary": summary, "results": dump(results)},
-                                                                 indent=2, default=str))
+        report = json.dumps({"meta": meta, "summary": summary, "results": dump(results)}, indent=2, default=str)
+        (out_dir / f"direct_{stamp}.json").write_text(report)  # history (git-ignored)
+        (out_dir / "latest_direct.json").write_text(report)  # stable name, committed with latest_direct.md
         print(f"DIRECT  {summary['passed']} passed  (by source: {summary['by_source']})")
         for r in results:
             if not r.passed:
@@ -87,8 +88,9 @@ def main() -> int:
                 "effort": cfg.effort or "(not sent)", "repeats": args.repeats, "paraphrases": args.paraphrases,
                 "price_assumption_usd_per_mtok": f"in {cfg.input_usd_per_mtok} / out {cfg.output_usd_per_mtok}"}
         (out_dir / "latest_llm.md").write_text(to_markdown("LLM end-to-end evaluation", meta, summary, results))
-        (out_dir / f"llm_{stamp}.json").write_text(json.dumps({"meta": meta, "summary": summary, "results": dump(results)},
-                                                              indent=2, default=str))
+        report = json.dumps({"meta": meta, "summary": summary, "results": dump(results)}, indent=2, default=str)
+        (out_dir / f"llm_{stamp}.json").write_text(report)  # history (git-ignored)
+        (out_dir / "latest_llm.json").write_text(report)  # stable name, committed with latest_llm.md
         print(f"LLM     {summary['passed']} passed | tool {summary['tool_selection']} | args {summary['arguments']} | "
               f"outcome {summary['outcome']} | p95 {summary['latency_p95_s']}s | avg ${summary['avg_cost_usd']}/question")
         if summary["errors"]:

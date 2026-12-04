@@ -91,8 +91,8 @@ provisional view, the conflict is shown with both record IDs, and action is bloc
 | Failure | Guard | Residual risk |
 |---|---|---|
 | Invents or mis-copies a number | numbers only come from tools; UI shows typed values; grounding check flags any prose number absent from results | numbers written as words; right number on the wrong thing |
-| Picks the wrong tool | tool descriptions say *when* to call; scored by the LLM evaluation (tool-selection stage; suite not yet run) | still possible; visible in the card label |
-| Wrong arguments (swapped stores, wrong qty) | strict schemas; resolved args shown on every card; scored by the LLM evaluation (argument stage; suite not yet run) | still possible on ambiguous phrasing |
+| Picks the wrong tool | tool descriptions say *when* to call; measured: 180/183 correct tool (see EVALUATION) | still possible; visible in the card label |
+| Wrong arguments (swapped stores, wrong qty) | strict schemas; resolved args shown on every card; measured: 180/183 correct arguments | still possible on ambiguous phrasing |
 | Guesses an unknown product | resolver returns `unknown_entity` / `ambiguous_entity`; no domain code runs | - |
 | "Execute it" | no write tool exists; `decline_request` path; DB connection is read-only; results carry `action_authorized=false` | the prose could still sound overconfident - the card is authoritative |
 | Loops or stalls | At most four tool calls and six model calls per turn. The agent checks a 120-second budget before each model call and surfaces API errors. | An in-flight request or SDK retries can take the turn past 120 seconds. |

@@ -26,8 +26,8 @@
 * **Ambient stock only.** No cold chain, controlled substances, or batch recall logic. No clinical or dosing advice.
 * **Point-in-time snapshot.** No incremental ingestion, no freshness monitoring beyond the 24 h staleness rule.
 * **Evaluation uses synthetic cases.** The direct-tool suite checks the expected outcomes for the supplied inputs.
-  The full live LLM suite has no recorded result. A pilot replay would measure agreement with planners on real
-  exceptions.
+  The live LLM run (180/183) uses questions written by the same author, on synthetic data, with one model. A pilot
+  replay would measure agreement with planners on real exceptions.
 * **No access control, no load testing, no production security review.** See [ARCHITECTURE.md → Security](ARCHITECTURE.md#security-demo-vs-production).
 * **English/Vietnamese mentions are resolved by simple rules** (exact name, word subset, SKU patterns). No synonyms
   ("ORS" alone is not recognised), no typo tolerance.

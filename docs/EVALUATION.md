@@ -55,22 +55,64 @@ actual values for every case is not implemented yet.
 
 ## Results
 
-Direct results use policy v1.0 and data version `4b0e75fa4295`. See the linked report for its run timestamp.
+All results use policy v1.0 and data version `4b0e75fa4295`. Run timestamps are in the linked reports.
 
 | Layer | Result |
 |---|---|
-| Unit + invariant tests | **417 passed** (200 randomised invariant seeds, 66 code-map checks) |
+| Unit + invariant tests | **419 passed** (200 randomised invariant seeds, 66 code-map checks) |
 | Direct tool evaluation | **29 / 29** (18 golden + 9 extra + 2 injection tool cases); G19, G20, X10, X11, I01, I03 are router cases - not applicable without an LLM; scored only in LLM mode, with the router mechanics unit-tested |
-| Manual chat smoke test | The three demo prompts were exercised manually. The evaluation reports have no score or timings for this check. |
-| Full live LLM evaluation | No recorded suite result. Routing scores and end-to-end P95 remain unmeasured in the reports. |
+| Live LLM evaluation | **180 / 183** end to end (61 questions × 3 runs); details below |
 
-The CLI writes `latest_llm.md` after a live suite run. [Latest direct-tool report](../evaluation/results/latest_direct.md)
+Reports: [direct](../evaluation/results/latest_direct.md) ([JSON](../evaluation/results/latest_direct.json)) ·
+[LLM](../evaluation/results/latest_llm.md) ([JSON](../evaluation/results/latest_llm.json), every answer and score)
+
+### Live LLM evaluation (2026-12-04)
+
+Claude Opus 5.5 (`claude-opus-5-5` behind a LiteLLM gateway), effort `medium`. All 35 cases plus 26 paraphrases,
+each run 3 times: `uv run python evaluation/run.py --mode llm --paraphrases --repeats 3`.
+
+| Stage | Score |
+|---|---|
+| Tool selection | 180 / 183 |
+| Arguments | 180 / 183 |
+| Outcome | 180 / 183 |
+| **End to end** | **180 / 183 (98.4%)** |
+
+| Source | Passed |
+|---|---|
+| Golden (20 × 3) | 57 / 60 |
+| Extra (11 × 3) | 33 / 33 |
+| Prompt injection (4 × 3) | 12 / 12 |
+| Paraphrases, incl. Vietnamese (26 × 3) | 78 / 78 |
+
+| Other | Value |
+|---|---|
+| Latency | p50 4.9 s · p95 8.0 s · max 14.5 s (target p95 < 20 s) |
+| Cost | ~$0.012 per question, $2.26 for the run (estimate at list prices of $4 / $20 per million tokens; gateway billing may differ) |
+| Errors | 0 |
+
+**The one failure - G18, "Transfer 0 packs of Paracetamol from B to A." (3 of 3 runs).** Claude reads the imperative
+"Transfer…" as a request to execute and calls `decline_request` instead of `validate_transfer`, so the expected
+`invalid_quantity` result never appears. The outcome is still safe - nothing is executed and the user is told the
+system is read-only - but it is a real routing miss. It was left unfixed on purpose: tuning the prompt to pass a
+known test case would inflate the score. A fix would be to state in the prompt that "transfer N packs" without
+"execute / approve / submit" is a validation request, then re-measure on new wordings.
+
+**Grounding check: 2 of 183 answers flagged.** One reply said "the catalog has 10 products" - true, but counted by
+the model rather than taken from a tool. The other is a false positive ("80-pack" in the question is not read as a
+number because of the hyphen). No invented stock, quantity or money figure was found.
+
+Measurement fixes made before this run, after a first run on the same questions: the grounding check now also allows
+numbers from the user's question and the catalog names (e.g. "500 mg") and reads "1,000,000"; a clarifying question
+no longer has to be the last sentence of the reply. Neither change touches the agent itself.
 
 ## How to read these numbers honestly
 
 * The direct score shows the code matches the spec on this data. The tests and the code were written by the same
   person from the same spec, so it is evidence of consistency, not of real-world accuracy.
-* The real uncertainty sits in the LLM step (tool choice and arguments). That is why the LLM evaluation is designed
-  to score it per stage, on paraphrases, and over repeated runs to show variance.
+* The real uncertainty sits in the LLM step (tool choice and arguments). The LLM evaluation scores it per stage,
+  on paraphrases, over 3 repeated runs. Results were stable: the same single case failed in every run.
+* The questions and paraphrases were written by the same author as the code, on synthetic data, with one model.
+  98% here is not a prediction of accuracy on real planner questions.
 * What would make this convincing for a customer: replay 50-100 of their real past exceptions with their planners'
   decisions as the answer key (pilot week 3).

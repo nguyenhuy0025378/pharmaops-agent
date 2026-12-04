@@ -73,7 +73,7 @@ uv run python evaluation/run.py
 uv run python evaluation/run.py --mode llm --paraphrases --repeats 3
 ```
 
-The first two commands require no key. **417 tests and 29/29 direct cases passed**. The full live LLM suite has no recorded result. [Scoring and Docker evaluation commands](docs/EVALUATION.md)
+The first two commands require no key. **419 tests and 29/29 direct cases passed.** Live LLM evaluation: **180/183** end to end (61 questions × 3 runs). [Scoring and Docker evaluation commands](docs/EVALUATION.md)
 
 ## Where to look in the code
 
